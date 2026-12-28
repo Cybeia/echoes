@@ -1,0 +1,122 @@
+<nav class="ec-jump" aria-label="On this site">
+  <a href="../">Home</a>
+  <a href="../details/">Details</a>
+  <a href="../updates/">Updates</a>
+  <a href="../notes/">Dev notes</a>
+  <a href="../stages/">Build stages</a>
+  <a href="./" aria-current="page">Feedback</a>
+</nav>
+
+<section class="card ec-hero ec-hero-plain">
+  <p class="eyebrow">Feedback &amp; support</p>
+  <h1>Tell us how it feels</h1>
+  <p class="lede">Echoes is meant to be calm. If something is confusing, too busy, too quiet or just right, say so. No account, no email, no pressure.</p>
+  <div class="tag-row">
+    <span class="tag">optional</span>
+    <span class="tag">local-first</span>
+    <span class="tag">no keys</span>
+    <span class="tag">$0 tools</span>
+  </div>
+</section>
+
+<section class="card ec-section" id="give-feedback">
+  <h2>Quick feedback</h2>
+  <p>The <b>Feedback</b> button sits in the corner of every page on this site and inside the game. It opens a short form: overall mood, what did you like, seven experience rows, age/smooth toggles, an optional note, and the current community scores.</p>
+  <div class="ec-actions">
+    <button type="button" class="button" id="ec-open-feedback">Open the feedback form</button>
+    <button type="button" class="button button-ghost" id="ec-copy-report">Copy my local report</button>
+  </div>
+  <p class="ec-fine" id="ec-report-status" role="status" aria-live="polite">Nothing is sent until you press "Send Feedback" in the form.</p>
+  <p class="ec-fine">When an endpoint is reachable, answers go to the same free, keyless community database the games catalog uses (<code>{{FEEDBACK_ENDPOINT}}</code>), with no name or account. Otherwise they stay in this browser under <code>unni-games:hub-feedback</code>.</p>
+</section>
+
+<section class="card ec-section" id="privacy">
+  <h2>Privacy &amp; local stats</h2>
+  <p>The game itself saves your village in this browser only. Play counts and time played for this site are also local first (<code>unni-games:stats</code>), and only anonymous aggregate events are beacons to the free endpoint.</p>
+  <p class="ec-control-row">
+    <label for="ec-optout"><input type="checkbox" id="ec-optout"> Turn off local play stats and anonymous events</label>
+    <span class="ec-fine" id="ec-optout-status" role="status" aria-live="polite"></span>
+  </p>
+  <p class="ec-fine">This follows the same <code>unni-games:stats-optout</code> key as the rest of the family, so one choice covers every Unni game in this browser.</p>
+</section>
+
+<section class="card ec-section" id="support">
+  <p class="eyebrow">Support</p>
+  <h2>Keep the garden growing</h2>
+  <p>The games, notes, update history and every stage stay free. Ko-fi helps with hosting and art; the sponsor page is there if you want ongoing support. Neither is needed to play or to give feedback.</p>
+  <div class="ec-actions">
+    <a class="button button-kofi" href="{{KOFI_URL}}">Support on Ko-fi</a>
+    <a class="button button-ghost" href="{{SPONSORS_URL}}">Sponsor the studio</a>
+    <a class="button button-ghost" href="{{FLAGSHIP_HUB_URL}}">{{FLAGSHIP_LABEL}} shelf</a>
+  </div>
+  <p class="ec-fine">Give the work away; charge for convenience, identity and support.</p>
+</section>
+
+<script>
+(() => {
+  const openBtn = document.getElementById('ec-open-feedback');
+  const copyBtn = document.getElementById('ec-copy-report');
+  const status = document.getElementById('ec-report-status');
+  const optout = document.getElementById('ec-optout');
+  const optoutStatus = document.getElementById('ec-optout-status');
+  const KEY = 'unni-games:stats-optout';
+
+  openBtn.addEventListener('click', () => {
+    const corner = document.querySelector('.fh-corner-btn');
+    if (corner) corner.click();
+    else status.textContent = 'The feedback form is still loading; try again in a moment.';
+  });
+
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+
+  copyBtn.addEventListener('click', async () => {
+    const stats = read('unni-games:stats') || {};
+    const mine = stats.games && stats.games.echoes ? stats.games.echoes : null;
+    const feedback = read('unni-games:hub-feedback') || {};
+    const list = Array.isArray(feedback.echoes) ? feedback.echoes : [];
+    const lines = [
+      'Heartbound Realms: Echoes - local report',
+      'Version: 3.2.0 (research tree)',
+      'Page: ' + location.href,
+      'Browser plays: ' + (mine ? mine.plays || 0 : 0),
+      'Browser time played: ' + (mine ? Math.round((mine.seconds || 0) / 60) : 0) + ' min',
+      'Feedback entries stored here: ' + list.length,
+      'Opt-out: ' + (localStorage.getItem(KEY) === '1' ? 'on' : 'off'),
+      '',
+      'No name, email or account is included. Copy this into an issue or a message if you want to reach us.'
+    ];
+    const text = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Report copied. Paste it wherever you want to reach us.';
+    } catch (e) {
+      const box = document.createElement('textarea');
+      box.value = text;
+      document.body.appendChild(box);
+      box.select();
+      const copied = document.execCommand('copy');
+      status.textContent = copied
+        ? 'Report copied.'
+        : 'Clipboard blocked; the report is selected in a text box below.';
+      if (copied) box.remove();
+      else box.style.display = 'block';
+    }
+  });
+
+  function syncOptout() {
+    const off = localStorage.getItem(KEY) === '1';
+    optout.checked = off;
+    optoutStatus.textContent = off
+      ? 'Local stats and anonymous events are off. The game still works.'
+      : 'Local stats and anonymous events are on. Turn them off any time.';
+  }
+  optout.addEventListener('change', () => {
+    if (optout.checked) localStorage.setItem(KEY, '1');
+    else localStorage.removeItem(KEY);
+    syncOptout();
+  });
+  syncOptout();
+})();
+</script>
