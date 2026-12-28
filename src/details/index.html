@@ -1,0 +1,119 @@
+<nav class="ec-jump" aria-label="On this site">
+  <a href="../">Home</a>
+  <a href="./" aria-current="page">Details</a>
+  <a href="../updates/">Updates</a>
+  <a href="../notes/">Dev notes</a>
+  <a href="../stages/">Build stages</a>
+  <a href="../feedback/">Feedback</a>
+</nav>
+
+<section class="card ec-hero ec-hero-plain">
+  <p class="eyebrow">Game details</p>
+  <h1>Everything in Echoes</h1>
+  <p class="lede">What this game is, how it plays, what it keeps private and how the build is put together. All of it comes from the twelve attached stages, not from guesswork.</p>
+  <div class="tag-row">
+    <span class="tag">v3.2.0</span>
+    <span class="tag">React / TypeScript</span>
+    <span class="tag">isometric canvas</span>
+    <span class="tag">schema v3</span>
+  </div>
+</section>
+
+<section class="card ec-section" id="what">
+  <h2>What this is</h2>
+  <p>Heartbound Realms: Echoes is the React/TypeScript rebuild of the cozy Valkyrie village. The original v2.4.19 is one 977 KB hand-drawn SVG HTML file; the <b>project-files</b> project is a different engine, with isometric canvas rendering and painted sprite sheets. It already had regions, sisters, trips, research and journal milestones, but none of the older game's depth.</p>
+  <p>Across twelve stages the missing systems were ported back in: goods and recipe chains, buffs, weather and festivals, sister requests, trade roads, cosmetics, the Hearth, the Building Kit, Realms, helpers, generative music, product studies, visitors and research detail. The README then said everything ported from v2.4.19 was in, and the game kept growing past the port: building interiors, a world map of the six lands and a 70-study research tree across six branches.</p>
+  <p class="ec-fine">The original keeps its own address at <a href="{{HEARTBOUNDREALMS_URL}}">heartboundrealms.cybeia.com</a>, and the small games stay in the <a href="{{GAMES_URL}}">catalog</a>. Echoes is part of the <a href="{{FLAGSHIP_HUB_URL}}">{{FLAGSHIP_LABEL}}</a> shelf.</p>
+</section>
+
+<section class="card ec-section" id="systems">
+  <h2>Systems</h2>
+  <div class="ec-table-wrap">
+    <table class="ec-table">
+      <thead><tr><th scope="col">System</th><th scope="col">What it does</th><th scope="col">Since</th></tr></thead>
+      <tbody>
+        <tr><td>The Hearth</td><td>Today, Workbench, Roads, Realms, Helpers, Keepsakes and Lands tabs.</td><td>v2.5.0</td></tr>
+        <tr><td>Goods &amp; recipes</td><td>12 goods, per-building recipes; advanced recipes appear after the basic one. One job at a time.</td><td>v2.5.0</td></tr>
+        <tr><td>Weather &amp; festivals</td><td>Day/night weather, a festival each day, 8 timed buffs; harvest bonuses capped together at +60%.</td><td>v2.5.0</td></tr>
+        <tr><td>Comfort mechanics</td><td>Hearth Moment (one free gift a day, no streaks), Welcome Back (capped at 8h), Scrapbook of firsts.</td><td>v2.5.0</td></tr>
+        <tr><td>Ground &amp; Garden</td><td>13 code-drawn ground kinds; true cobble paths that join neighbours, never overlap and never sit under buildings.</td><td>v2.5.0 &rarr; v2.5.3</td></tr>
+        <tr><td>Building Kit</td><td>Six pastel buildings drawn in code; roofs recoloured by style; animated windows, steam and clock hands.</td><td>v2.5.4</td></tr>
+        <tr><td>Realms</td><td>5 realms, 13 sites, 75-second explorer trips, regional keepsakes and Scrapbook postcards.</td><td>v2.6.0</td></tr>
+        <tr><td>Helpers</td><td>10 helpers give +10% harvest to their buildings (+20% when two share); gentle prerequisites.</td><td>v2.6.1</td></tr>
+        <tr><td>Music</td><td>Five generative Web Audio tracks, no audio files; follows Settings mute and drops lower at night.</td><td>v2.7.0</td></tr>
+        <tr><td>Studies &amp; visitors</td><td>Five product studies and workbench recipes, wandering traders from Inn Guest Nights, research detail cards.</td><td>v2.8.0</td></tr>
+        <tr><td>Inside view</td><td>Step into a cutaway room for any house or shop: furniture per building type, working Bunbuns, a collect button, the workbench and a style picker. Footbridges and fences rotate both ways.</td><td>v2.9.0</td></tr>
+        <tr><td>World map</td><td>Six lands on one map with water and islets; 1x1 and 3x3 views; compass pad; Classic, Random start and Procedural layouts that never move your buildings.</td><td>v3.0.0</td></tr>
+        <tr><td>Building model pass</td><td>Kit buildings gain plinths, cornices, shingled roofs, framed windows with shutters and flower boxes, panelled doors, signs, shadows and gradients.</td><td>v3.1.0</td></tr>
+        <tr><td>Research tree</td><td>70 studies in six branches that unlock ground kinds, realm Charts, trade roads and recipes; colour-coded cards, progress tabs and capstones.</td><td>v3.2.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card ec-section" id="controls">
+  <h2>Controls &amp; comfort</h2>
+  <div class="ec-columns">
+    <div>
+      <h3>Playing</h3>
+      <ul>
+        <li>Pointer/touch and keyboard; click the village first to give it focus.</li>
+        <li>Bottom dock: Build, Study, Hearth, Bunbuns, Sisters, Trips, Journal, Hints, Lands, Bag, Buffs, Save.</li>
+        <li>Speed row: 0.5&times;, 1&times;, 2&times; and 3&times;; pause and menu at the top right.</li>
+        <li>Tap a path or ground tile when not placing to select, remove or move it.</li>
+        <li>World map: compass pad or arrow keys/WASD (Shift for a tenth of a land), Z flips 1x1 and 3x3. R rotates bridges and fences while placing or when selected.</li>
+        <li>In-game Save panel exports and imports your village.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Comfort &amp; privacy</h3>
+      <ul>
+        <li>Saves live in this browser (localStorage), per address. Nothing is uploaded by the game.</li>
+        <li>Old saves load into schema v3 and are repaired automatically with nothing lost.</li>
+        <li>Everything is optional: no streaks, no penalties, nothing can fail or be wasted.</li>
+        <li>Feedback is optional and local-first; the aggregate endpoint is free and keyless, and the opt-out key <code>unni-games:stats-optout</code> turns local stats off.</li>
+        <li>Reduced motion, sound and music toggles live in Settings.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="ec-fine">The game loads Fraunces and Nunito from Google Fonts for its intended look; everything else is local to this site.</p>
+</section>
+
+<section class="card ec-section" id="screenshots">
+  <h2>Screenshots</h2>
+  <p>Captured from the published v3.2.0 static build in a browser: the world map, the Hearth, the workbench, the build catalog, the Realms, the Helpers and the research tree.</p>
+  <div class="ec-gallery">
+    <figure><img src="{{BASE}}screenshots/echoes-village.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Echoes world map: an island with cherry trees, a stream, a footbridge and a fountain plaza, surrounded by water."><figcaption>Heartgarden on the world map.</figcaption></figure>
+    <figure><img src="{{BASE}}screenshots/echoes-hearth.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Hearth panel's Today tab with weather, festival and the Hearth Moment gift."><figcaption>The Hearth: Today.</figcaption></figure>
+    <figure><img src="{{BASE}}screenshots/echoes-workbench.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Hearth Workbench tab with recipes for each building."><figcaption>The Workbench.</figcaption></figure>
+    <figure><img src="{{BASE}}screenshots/echoes-build.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Build Catalog showing gathering and craft buildings with costs and research gates."><figcaption>Build Catalog.</figcaption></figure>
+    <figure><img src="{{BASE}}screenshots/echoes-realms.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Realms tab listing the five realms and their sites."><figcaption>Realms.</figcaption></figure>
+    <figure><img src="{{BASE}}screenshots/echoes-helpers.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Helpers tab listing the ten helpers and their invite requirements."><figcaption>Helpers.</figcaption></figure>
+    <figure><img src="{{BASE}}screenshots/echoes-research.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Research Tree with six branch tabs and tiered study cards connected by lines."><figcaption>The research tree: 70 studies in six branches.</figcaption></figure>
+  </div>
+</section>
+
+<section class="card ec-section" id="technical">
+  <h2>Technical details</h2>
+  <div class="ec-table-wrap">
+    <table class="ec-table">
+      <tbody>
+        <tr><th scope="row">Build</th><td>React 19.3, Vite 8.4, TypeScript, Tailwind CSS 4, built to static HTML/CSS/JS. No runtime dependencies or server.</td></tr>
+        <tr><th scope="row">Art &amp; audio</th><td>74 WebP sprite sheets (about 20 MB), one MP3, plus code-drawn ground, paths, kit buildings and generative Web Audio tracks.</td></tr>
+        <tr><th scope="row">Map &amp; save</th><td>21&times;21 grid, 6 milestone chapters, six regions, six sisters; save key <code>heartbound_realms_hjartaland_save_v2</code>, schema v3.</td></tr>
+        <tr><th scope="row">Local run</th><td>Unzip the latest starter, copy the <code>assets</code> folder into <code>public/assets</code>, then <code>npm install</code> and <code>npm run dev</code>. <code>npm run build</code> writes a static <code>dist</code> folder. Needs Node 20+.</td></tr>
+        <tr><th scope="row">Verification</th><td>The final v3.2.0 static build was opened in Chromium on 2026-12-22: title screen, ENTER VILLAGE, world map canvas with its compass and 1x1/3x3 controls, and the Research Tree panel rendered with zero console or page errors.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ec-fine">The stage file lists, changed files and exact changelog bullets are on the <a href="../stages/">stages</a> and <a href="../updates/">updates</a> pages. Decisions and open ideas are in the <a href="../notes/">dev notes</a>.</p>
+</section>
+
+<section class="card ec-section">
+  <h2>Say something</h2>
+  <p>Ratings, a copyable report and Ko-fi support are one click away. The feedback controls also sit inside the game itself.</p>
+  <div class="ec-actions">
+    <a class="button" href="../feedback/">Feedback &amp; support</a>
+    <a class="button button-kofi" href="{{KOFI_URL}}">Support on Ko-fi</a>
+  </div>
+</section>
