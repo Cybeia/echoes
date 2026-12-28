@@ -1,0 +1,52 @@
+<nav class="ec-jump" aria-label="On this site">
+  <a href="../">Home</a>
+  <a href="../details/">Details</a>
+  <a href="../updates/">Updates</a>
+  <a href="./" aria-current="page">Dev notes</a>
+  <a href="../stages/">Build stages</a>
+  <a href="../feedback/">Feedback</a>
+</nav>
+
+<section class="card ec-hero ec-hero-plain">
+  <p class="eyebrow">Notebook</p>
+  <h1>Dev notes &amp; decisions</h1>
+  <p class="lede">Why the game looks the way it does, what was deliberately simplified, and what is still open. Taken from the README open items and the build conversation that produced all twelve stages.</p>
+  <div class="tag-row">
+    <span class="tag">stage notes</span>
+    <span class="tag">decisions</span>
+    <span class="tag">open ideas</span>
+  </div>
+</section>
+
+<section class="card ec-section">
+  <h2>Notes kept with each stage</h2>
+  <p>The README files carried the open-items list from stage to stage. Open a stage to see exactly what was left undone at that point.</p>
+  <div class="ec-note-blocks">
+{{DEV_NOTES}}
+  </div>
+</section>
+
+<section class="card ec-section">
+  <h2>The build conversation</h2>
+  <p>Decisions in order, as they were made. Where the author had not run a change in a browser, the notes say so; nothing here claims a test that did not happen.</p>
+  <ol class="ec-journal">
+{{JOURNAL}}
+  </ol>
+</section>
+
+<section class="card ec-section">
+  <h2>Open items &amp; ideas</h2>
+  <p>From the final README and the earlier to-do lists. Everything ported from v2.4.19 is in; these are polish, cozy ideas and housekeeping.</p>
+  <ul class="ec-open-list">
+{{OPEN_ITEMS}}
+  </ul>
+</section>
+
+<section class="card ec-section">
+  <h2>Truth about verification</h2>
+  <p>Each stage was type-checked and built by its author; several UI changes were explicitly not run in a browser until the user played them locally. That play-test happened and worked. For this site, the final v3.2.0 static build was opened in Chromium on 2026-12-22 and the title screen, world map canvas, compass and 1x1/3x3 controls, Hearth tabs and Research Tree rendered with no console or page errors. The community plays, time played and ratings on the <a href="{{FLAGSHIP_HUB_URL}}">{{FLAGSHIP_LABEL}}</a> shelf are live values, not decoration.</p>
+  <div class="ec-actions">
+    <a class="button" href="../stages/">See what shipped in each stage</a>
+    <a class="button button-ghost" href="../feedback/">Tell us what to fix next</a>
+  </div>
+</section>
