@@ -1,0 +1,431 @@
+/*
+ * Heartbound Realms: Echoes site-only styling.
+ *
+ * Why this file exists: Echoes is a Storybook Game with six content pages
+ * (home, details, updates, notes, stages, feedback) built from one stage-data
+ * file. The shared base.css covers the header, nav, cards, buttons and tags;
+ * this adds the page furniture those six pages need - a hero with real
+ * screenshots, stat strips, content tables, a release accordion, stage cards,
+ * a notes timeline and the feedback controls. No shared token is overridden.
+ *
+ * Gutters: one scale for every block, so nothing sits tight against its
+ * neighbour. --ec-gutter is the gap between top-level blocks (and between
+ * stage cards), --ec-gutter-inner between nested blocks and --ec-gutter-tight
+ * between chips, tags and table cells. main.shell > * + * sets the outer
+ * rhythm for every page; groups use the inner tokens via gap or margin.
+ */
+
+:root {
+  --ec-gutter: var(--space-4);
+  --ec-gutter-inner: var(--space-3);
+  --ec-gutter-tight: var(--space-2);
+}
+
+@media (max-width: 36rem) {
+  :root {
+    --ec-gutter: var(--space-3);
+    --ec-gutter-inner: var(--space-2);
+    --ec-gutter-tight: var(--space-1);
+  }
+}
+
+/* Every direct child of the page shell is a block with the same gutter. */
+main.shell > * + * { margin-top: var(--ec-gutter); }
+.card + .card { margin-top: var(--ec-gutter); }
+
+.ec-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ec-gutter-tight);
+  margin-bottom: 0;
+  padding: var(--ec-gutter-tight) var(--ec-gutter-inner);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: 0.86rem;
+}
+
+.ec-jump a {
+  padding: var(--ec-gutter-tight) var(--ec-gutter-inner);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.ec-jump a:hover { background: var(--color-sage); color: var(--color-plum); }
+.ec-jump a[aria-current="page"] { background: var(--color-sage-deep); color: var(--color-cream); }
+
+.ec-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--ec-gutter);
+  align-items: center;
+  background:
+    radial-gradient(28rem 20rem at 100% 0%, var(--color-lavender) 0%, transparent 70%),
+    var(--color-surface);
+}
+
+.ec-hero-plain { display: block; }
+.ec-hero-plain h1 { max-width: 22ch; }
+.ec-hero .lede { max-width: 52ch; }
+
+.ec-hero-art { margin: 0; }
+
+.ec-hero-art img,
+.ec-wide-shot img,
+.ec-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+}
+
+.ec-hero-art figcaption,
+.ec-wide-shot figcaption,
+.ec-gallery figcaption {
+  margin-top: var(--ec-gutter-tight);
+  color: var(--color-ink-soft);
+  font-size: 0.8rem;
+}
+
+.ec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ec-gutter-inner);
+  margin: var(--ec-gutter-inner) 0;
+}
+
+.ec-fine {
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.ec-fine + .ec-fine { margin-top: var(--ec-gutter-tight); }
+
+.ec-fine code,
+.ec-table code {
+  padding: var(--ec-gutter-tight) var(--ec-gutter-tight);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+
+.ec-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--ec-gutter-inner);
+  margin-top: 0;
+}
+
+.ec-stat {
+  display: grid;
+  gap: var(--ec-gutter-tight);
+  padding: var(--ec-gutter-inner);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.ec-stat b {
+  color: var(--color-plum);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.ec-stat span {
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.ec-section h2 { margin-top: 0; }
+.ec-section h3 { margin-top: var(--ec-gutter-inner); }
+.ec-section p + p { margin-top: var(--ec-gutter-inner); }
+.ec-section > * + * { margin-top: var(--ec-gutter-inner); }
+
+.ec-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--ec-gutter);
+}
+
+.ec-columns ul { padding-inline-start: 1.2rem; }
+.ec-columns li { margin-bottom: var(--ec-gutter-tight); line-height: 1.6; }
+
+.ec-wide-shot { margin: var(--ec-gutter-inner) 0 0; }
+.ec-wide-shot img { max-height: 32rem; object-fit: cover; }
+
+.ec-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--ec-gutter-inner);
+  margin-top: var(--ec-gutter-inner);
+}
+
+.ec-gallery figure { margin: 0; }
+
+.ec-table-wrap { overflow-x: auto; }
+
+.ec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ec-table th,
+.ec-table td {
+  padding: var(--ec-gutter-inner);
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.ec-table thead th {
+  background: var(--color-cream);
+  color: var(--color-plum);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ec-table tbody th { width: 12rem; color: var(--color-plum); }
+
+/* ---------------------------------------------------------------------------
+ * Updates: one <details> per release, newest open. Generated by build.js
+ * from data/stages.json, so the changelog has no second copy in HTML.
+ * ------------------------------------------------------------------------- */
+
+.ec-releases {
+  display: grid;
+  gap: var(--ec-gutter-inner);
+  margin-top: var(--ec-gutter-inner);
+}
+
+.release {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+  padding: var(--ec-gutter-inner);
+}
+
+.release summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ec-gutter-inner);
+  cursor: pointer;
+  list-style: none;
+}
+
+.release summary::-webkit-details-marker { display: none; }
+.release summary::before { content: "▸"; color: var(--color-teal); }
+.release[open] summary::before { content: "▾"; }
+
+.release-version {
+  color: var(--color-plum);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.release-name { color: var(--color-ink); font-weight: 700; }
+
+.release-count {
+  margin-inline-start: auto;
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.release ul { margin: var(--ec-gutter-inner) 0 0; padding-inline-start: 1.2rem; }
+.release li { margin-bottom: var(--ec-gutter-tight); line-height: 1.6; }
+
+.stage-link {
+  margin: var(--ec-gutter-inner) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Stage cards and dev notes
+ * ------------------------------------------------------------------------- */
+
+.ec-stage-list {
+  display: grid;
+  gap: var(--ec-gutter);
+  margin-top: 0;
+}
+
+.stage-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: var(--ec-gutter);
+}
+
+.stage-head {
+  display: flex;
+  gap: var(--ec-gutter-inner);
+  align-items: center;
+  margin-bottom: var(--ec-gutter-inner);
+}
+
+.stage-head h2 { margin: 0; }
+.stage-head .eyebrow { margin: 0 0 var(--ec-gutter-tight); }
+
+.stage-index {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-sage);
+  color: var(--color-plum);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.stage-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--ec-gutter-tight);
+  margin: 0 0 var(--ec-gutter-inner);
+}
+
+.stage-facts div {
+  padding: var(--ec-gutter-tight) var(--ec-gutter-inner);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+}
+
+.stage-facts dt {
+  color: var(--color-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stage-facts dd { margin: var(--ec-gutter-tight) 0 0; font-size: 0.86rem; overflow-wrap: anywhere; }
+.stage-summary { line-height: 1.7; }
+.stage-card > * + * { margin-top: var(--ec-gutter-inner); }
+.stage-card ul { padding-inline-start: 1.2rem; }
+.stage-card li { margin-bottom: var(--ec-gutter-tight); line-height: 1.6; }
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ec-gutter-tight);
+  padding: 0;
+  list-style: none;
+}
+
+.file-list li {
+  margin: 0;
+  padding: var(--ec-gutter-tight) var(--ec-gutter-inner);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.stage-notes,
+.note-block {
+  margin-top: var(--ec-gutter-inner);
+  padding: var(--ec-gutter-inner);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+}
+
+.stage-notes summary,
+.note-block summary { cursor: pointer; font-weight: 700; }
+.note-block summary { display: flex; flex-wrap: wrap; gap: var(--ec-gutter-inner); align-items: baseline; }
+.note-block summary span { color: var(--color-ink-soft); font-size: 0.78rem; font-weight: 400; }
+.ec-note-blocks { display: grid; gap: var(--ec-gutter-inner); }
+
+.ec-journal {
+  margin: var(--ec-gutter-inner) 0 0;
+  padding: 0;
+  list-style: none;
+  border-left: 3px solid var(--color-sage);
+}
+
+.journal-entry {
+  position: relative;
+  padding: 0 0 var(--ec-gutter-inner) var(--ec-gutter);
+}
+
+.journal-entry::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: -0.45rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-rose);
+  border: 2px solid var(--color-surface);
+}
+
+.journal-entry h3 { margin: 0 0 var(--ec-gutter-tight); font-size: 1.05rem; }
+.journal-entry p { margin: 0 0 var(--ec-gutter-tight); line-height: 1.65; }
+
+.ec-open-list { padding-inline-start: 1.2rem; }
+.ec-open-list li { margin-bottom: var(--ec-gutter-inner); line-height: 1.6; }
+
+.ec-control-row {
+  display: grid;
+  gap: var(--ec-gutter-tight);
+  padding: var(--ec-gutter-inner);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-cream);
+}
+
+.ec-control-row label { display: flex; align-items: center; gap: var(--ec-gutter-tight); font-weight: 700; }
+.ec-control-row input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-teal); }
+
+kbd {
+  padding: var(--ec-gutter-tight);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+@media (max-width: 52rem) {
+  .ec-hero { grid-template-columns: 1fr; }
+  .ec-hero-art { order: -1; }
+  .ec-hero-art img { max-height: 18rem; object-fit: cover; }
+  .ec-table tbody th { width: auto; }
+}
+
+/* Edge gutters on narrow screens: the shared header's right cluster is wider
+   than a 390px viewport once the brand and theme controls are present. Let it
+   wrap instead of pushing the page sideways. Echoes-only so the other sites
+   keep their own header layout. */
+@media (max-width: 36rem) {
+  .header-right {
+    flex-wrap: wrap;
+    max-width: 100%;
+    justify-content: flex-end;
+    gap: var(--ec-gutter-tight);
+  }
+}
