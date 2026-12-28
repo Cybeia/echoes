@@ -1,0 +1,106 @@
+<nav class="ec-jump" aria-label="On this site">
+  <a href="./">Home</a>
+  <a href="./details/">Details</a>
+  <a href="./updates/">Updates</a>
+  <a href="./notes/">Dev notes</a>
+  <a href="./stages/">Build stages</a>
+  <a href="./feedback/">Feedback</a>
+</nav>
+
+<section class="card ec-hero">
+  <div class="ec-hero-copy">
+    <p class="eyebrow">A Cybeia {{FLAGSHIP_LABEL}} game</p>
+    <h1>Heartbound Realms: Echoes</h1>
+    <p class="lede">The React and TypeScript rebuild of the cozy Valkyrie village, playable right here. Build a Hearth, dress the land, invite ten helpers, open five realms and let the music wander while nothing can fail.</p>
+    <div class="tag-row">
+      <span class="tag">v3.2.0</span>
+      <span class="tag">playable now</span>
+      <span class="tag">browser game</span>
+      <span class="tag">no account</span>
+      <span class="tag">saves locally</span>
+    </div>
+    <div class="ec-actions">
+      <a class="button" href="./play/">Play Echoes</a>
+      <a class="button button-ghost" href="./details/">Read the details</a>
+    </div>
+    <p class="ec-fine">Your village saves in this browser only. Feedback and support controls are on this page's corner button and in the game itself.</p>
+  </div>
+  <figure class="ec-hero-art">
+    <img src="{{BASE}}screenshots/echoes-village.jpg" width="1280" height="800" alt="Heartbound Realms: Echoes world map: a pastel isometric island with cherry trees, a stream, a bridge and a fountain plaza, surrounded by water and neighbouring islets." decoding="async">
+    <figcaption>Heartgarden on the world map (v3.2.0).</figcaption>
+  </figure>
+</section>
+
+<section class="ec-stats" aria-label="Echoes at a glance">
+  <div class="ec-stat"><b>13</b><span>ground kinds</span></div>
+  <div class="ec-stat"><b>5</b><span>realms / 13 sites</span></div>
+  <div class="ec-stat"><b>10</b><span>village helpers</span></div>
+  <div class="ec-stat"><b>5</b><span>generative tracks</span></div>
+  <div class="ec-stat"><b>70</b><span>research studies</span></div>
+  <div class="ec-stat"><b>12</b><span>build stages</span></div>
+</section>
+
+<section class="card ec-section" id="play">
+  <h2>Play the current build</h2>
+  <p>Open the game in its own page or take it full screen. It is a static build: plain HTML, CSS and JavaScript with local sprite art, no runtime dependencies and no account. Click the village first so the game receives keyboard input.</p>
+  <div class="ec-actions">
+    <a class="button" href="./play/">Play v3.2.0 <span aria-hidden="true">↗</span></a>
+    <a class="button button-ghost" href="{{ECHOES_URL}}/play/" target="_blank" rel="noopener">Open in a new tab</a>
+  </div>
+  <figure class="ec-wide-shot">
+    <img src="{{BASE}}screenshots/echoes-hearth.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="The Hearth panel showing Today, Workbench, Roads, Realms and Helpers tabs, with the day's weather, festival and Hearth Moment gift.">
+    <figcaption>The Hearth: weather, festival, the once-a-day gift and seven tabs of cozy systems.</figcaption>
+  </figure>
+</section>
+
+<section class="card ec-section" id="inside">
+  <h2>What's inside</h2>
+  <div class="ec-columns">
+    <div>
+      <h3>The village</h3>
+      <ul>
+        <li><b>The Hearth</b>: Today, Workbench, Roads, Realms, Helpers, Keepsakes and Lands.</li>
+        <li><b>Ground &amp; Garden</b>: 13 code-drawn ground kinds, true cobble paths that join up and never sit under buildings.</li>
+        <li><b>Building Kit</b>: six pastel buildings drawn in code, with roofs recoloured by style.</li>
+        <li><b>World map</b>: six lands on one map with water and islets, 1x1 and 3x3 views, and step-inside building rooms.</li>
+        <li><b>Research tree</b>: 70 studies in six branches that unlock ground, realms, roads and recipes.</li>
+        <li>Bunbun villagers, six sisters, six lands and a 21-level village heart.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Depth, kept calm</h3>
+      <ul>
+        <li>Goods, recipe chains, 8 timed buffs, weather, festivals and sister requests.</li>
+        <li>Harvest bonuses capped together at <b>+60%</b>; nothing can fail or be lost.</li>
+        <li>Hearth Moment (no streaks), Welcome Back (capped at 8h) and a Scrapbook of firsts.</li>
+        <li>Five realms with postcards and keepsakes; ten helpers with gentle prerequisites.</li>
+        <li>Five generative music tracks with no audio files to download.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ec-actions">
+    <a class="button button-ghost" href="./details/">All the details and controls</a>
+    <a class="button button-ghost" href="./updates/">Full update history</a>
+  </div>
+</section>
+
+<section class="card ec-section" id="history">
+  <h2>Twelve stages, one game</h2>
+  <p>Every attached ZIP is a real stage of this build: the original playground project, the first runnable Vite starter, and ten incremental releases from v2.5.3 to v3.2.0. The changelogs, README open items and the whole build conversation are kept on this site instead of being lost in a chat window.</p>
+  <div class="ec-actions">
+    <a class="button" href="./stages/">Browse all twelve stages</a>
+    <a class="button button-ghost" href="./notes/">Read the dev notes</a>
+  </div>
+  <p class="ec-fine">The earlier <a href="{{HEARTBOUNDREALMS_URL}}">Heartbound Realms v2.4.19</a> is still playable at its own address; its story and catalog entry live at <a href="{{GAMES_URL}}">games.cybeia.com</a>.</p>
+</section>
+
+<section class="card ec-section" id="support">
+  <p class="eyebrow">Feedback &amp; support</p>
+  <h2>Help us keep it calm</h2>
+  <p>Use the <b>Feedback</b> button in the corner to rate the game, tell us what flows and copy a report. It is optional, needs no account, and stays in this browser when no endpoint is reachable. If you would rather just say thanks, Ko-fi keeps everything here free.</p>
+  <div class="ec-actions">
+    <a class="button" href="./feedback/">Feedback &amp; support</a>
+    <a class="button button-kofi" href="{{KOFI_URL}}">Support on Ko-fi</a>
+  </div>
+  <p class="ec-fine"><a href="{{FLAGSHIP_HUB_URL}}">Back to the {{FLAGSHIP_LABEL}} shelf</a> · Give the work away, charge for convenience, identity and support.</p>
+</section>
