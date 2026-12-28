@@ -1,0 +1,38 @@
+<nav class="ec-jump" aria-label="On this site">
+  <a href="../">Home</a>
+  <a href="../details/">Details</a>
+  <a href="../updates/">Updates</a>
+  <a href="../notes/">Dev notes</a>
+  <a href="./" aria-current="page">Build stages</a>
+  <a href="../feedback/">Feedback</a>
+</nav>
+
+<section class="card ec-hero ec-hero-plain">
+  <p class="eyebrow">Build archive</p>
+  <h1>Twelve stages, in order</h1>
+  <p class="lede">Each attached ZIP is a real stage of the game: the original playground project, the hand-off files, the first runnable starter and ten incremental releases. Sizes, entry counts and captured times come from the archives themselves.</p>
+  <div class="tag-row">
+    <span class="tag">12 archives</span>
+    <span class="tag">v2.5.2 &rarr; v3.2.0</span>
+    <span class="tag">no invented dates</span>
+  </div>
+</section>
+
+<section class="card ec-section">
+  <h2>Reading the stages</h2>
+  <p>Captured times are the file timestamps inside each archive (UTC). "Files touched" is a content-hash comparison with the previous stage; the base and hand-off stages list their key files instead. Every highlight comes from that stage's changelog, README or the build conversation.</p>
+  <p class="ec-fine">The final stage, <b>heartbound-local-starter-h.zip</b>, is the build published at <a href="../play/">/play/</a>. Its art is the same WebP set from the earlier build and the whole thing is compiled to static files; no game logic was changed.</p>
+</section>
+
+<div class="ec-stage-list">
+{{STAGE_CARDS}}
+</div>
+
+<section class="card ec-section">
+  <h2>Next</h2>
+  <div class="ec-actions">
+    <a class="button" href="../updates/">Read the merged changelog</a>
+    <a class="button button-ghost" href="../notes/">Dev notes and open ideas</a>
+    <a class="button button-ghost" href="../play/">Play v3.2.0</a>
+  </div>
+</section>
