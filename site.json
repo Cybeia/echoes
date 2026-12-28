@@ -1,0 +1,32 @@
+{
+  "key": "echoes",
+  "title": "Heartbound Realms: Echoes - a Cybeia Storybook Game",
+  "description": "Play Heartbound Realms: Echoes, the React/TypeScript rebuild of the cozy Valkyrie village. Details, dev notes, the full update history and every attached build stage.",
+  "verifySkip": ["play/"],
+  "pages": {
+    "index.html": {
+      "title": "Heartbound Realms: Echoes - play, details and updates",
+      "description": "Play v3.2.0 of Heartbound Realms: Echoes: the Hearth, five realms, ten helpers, a world map, building interiors and a 70-study research tree."
+    },
+    "details/index.html": {
+      "title": "Details - Heartbound Realms: Echoes",
+      "description": "What is inside Echoes: systems, controls, comfort and privacy, technical details and how to run a local copy."
+    },
+    "updates/index.html": {
+      "title": "Updates - Heartbound Realms: Echoes",
+      "description": "The merged release history from v2.5.0 to v3.2.0, newest first, with the stage that shipped each update."
+    },
+    "notes/index.html": {
+      "title": "Dev notes - Heartbound Realms: Echoes",
+      "description": "The build conversation, decisions, stage notes and open ideas behind Heartbound Realms: Echoes."
+    },
+    "stages/index.html": {
+      "title": "Build stages - Heartbound Realms: Echoes",
+      "description": "All twelve attached ZIP stages: versions, file changes, sizes, captured times and the notes kept with each one."
+    },
+    "feedback/index.html": {
+      "title": "Feedback & support - Heartbound Realms: Echoes",
+      "description": "Tell us what feels calm, confusing or broken. Feedback is optional, local-first and needs no account; support the studio on Ko-fi."
+    }
+  }
+}
